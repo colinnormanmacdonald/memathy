@@ -1,0 +1,46 @@
+Day,Channel,Action,Audience,Asset,Success_Target
+1,Email,Send outreach touch 1,Superintendent,school-board-outreach-sequence.md,Open rate > 35%
+2,LinkedIn,Connect request wave 1,Directors and coordinators,school-board-outreach-sequence.md,Connection acceptance > 25%
+3,Email,Send outreach touch 2 follow-up,Superintendent,school-board-outreach-sequence.md,Reply rate > 5%
+4,Meta,Launch Alberta parent campaign,Parents,province-specific-ad-variants.md,CTR > 1.5%
+5,LinkedIn,Launch ABM awareness ads,District leaders,linkedin-abm-creative-brief.md,CTR > 0.8%
+6,Phone,Voicemail touch 4 key accounts,Superintendent,school-board-outreach-sequence.md,Call-back > 3%
+7,Email,Send pilot structure email,Directors and principals,school-board-outreach-sequence.md,Meeting booked > 4%
+8,LinkedIn,Publish thought-leadership post,Educators,organic-posts.md,Engagement > baseline +20%
+9,Meta,Launch Ontario parent variant,Parents,province-specific-ad-variants.md,CTR > 1.4%
+10,Email,Role-specific outreach to principals,Principals,school-board-outreach-sequence.md,Open rate > 32%
+11,LinkedIn,Retarget engaged profiles,District leaders,linkedin-abm-creative-brief.md,CPL within goal
+12,Google,Launch search test by province,Parents,province-campaign-matrix.csv,Conversion rate > 3%
+13,Email,Objection-handling follow-up,Directors,school-board-outreach-sequence.md,Positive replies increase
+14,Webinar,Host 30-min district walkthrough,Mixed district roles,district-demo-call-script.md,Attendance > 40%
+15,Email,Send webinar recap + pilot CTA,Attendees,district-demo-call-script.md,Pilot call requests > 10%
+16,LinkedIn,ABM consideration creatives,District leaders,linkedin-abm-creative-brief.md,CTR > awareness by 20%
+17,Meta,Launch BC parent variant,Parents,province-specific-ad-variants.md,CTR > 1.4%
+18,Phone,Follow-up top engaged leads,Directors and principals,district-demo-call-script.md,Meetings confirmed
+19,Email,Send procurement FAQ pre-read,CFO/IT/procurement,procurement-and-risk-answers.md,Reduced objections
+20,LinkedIn,Publish case-style post,School leaders,organic-posts.md,Comment quality improves
+21,Meta,Retarget trial visitors,Parents,paid-ads.md,Trial starts lift > 25%
+22,Email,Breakup/close-loop for silent leads,Superintendent,school-board-outreach-sequence.md,Reactivation > 3%
+23,LinkedIn,ABM conversion ad set,District leaders,linkedin-abm-creative-brief.md,Demo bookings increase
+24,Google,Optimize province campaigns,Parents,province-campaign-matrix.csv,CPA reduction 10%
+25,Email,Send tailored pilot drafts,Qualified districts,district-demo-call-script.md,Pilot review meetings scheduled
+26,Phone,Decision-maker check-ins,Qualified districts,district-demo-call-script.md,Timeline clarity achieved
+27,LinkedIn,Thought-leadership post #2,Educators,organic-posts.md,Saves/shares increase
+28,Meta,Launch Manitoba parent variant,Parents,province-specific-ad-variants.md,CTR > 1.3%
+29,Email,Procurement response packet send,CFO/IT teams,procurement-and-risk-answers.md,Approval path confirmed
+30,Meeting,Board prep call and rehearsal,Senior leadership,board-meeting-talk-track.md,Board deck finalized
+31,Presentation,Board 2-min/5-min talk track,Board trustees,board-meeting-talk-track.md,Pilot approval momentum
+32,LinkedIn,Retarget board attendees,Leadership,linkedin-abm-creative-brief.md,Follow-up meetings booked
+33,Email,Post-board summary and ask,Leadership,board-meeting-talk-track.md,Decision date secured
+34,Meta,Launch Atlantic parent variant,Parents,province-specific-ad-variants.md,CTR > 1.3%
+35,Google,Expand winning keywords,Parents,province-campaign-matrix.csv,Qualified traffic up
+36,Email,Mid-funnel nurture with product proof,All warm leads,school-board-outreach-sequence.md,Reply rate > baseline
+37,LinkedIn,ABM testimonial-style creative,District leaders,linkedin-abm-creative-brief.md,Lead form completion improves
+38,Phone,Final pilot scope negotiation,Qualified leads,district-demo-call-script.md,Pilot terms agreed
+39,Email,Send implementation timeline draft,Pilot-ready districts,district-demo-call-script.md,Signature readiness
+40,Meeting,Pilot kickoff planning session,Pilot-ready districts,district-demo-call-script.md,Kickoff date set
+41,Meta,Retarget conversion push,Parents,paid-ads.md,Trial-to-paid lift
+42,LinkedIn,Executive reminder campaign,Leadership,linkedin-abm-creative-brief.md,Final meetings booked
+43,Email,Final close-loop + urgency,All open opportunities,school-board-outreach-sequence.md,Decision responses received
+44,Phone,Last-call decision follow-up,Open opportunities,district-demo-call-script.md,Closed-won rate up
+45,Review,Pipeline and campaign retrospective,Internal GTM team,province-campaign-matrix.csv,Next-cycle plan approved

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080" role="img" aria-label="Numera progress levels">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#040710"/>
+      <stop offset="100%" stop-color="#151d41"/>
+    </linearGradient>
+    <linearGradient id="level" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ff2e93"/>
+      <stop offset="25%" stop-color="#ff8a00"/>
+      <stop offset="50%" stop-color="#ffe44d"/>
+      <stop offset="75%" stop-color="#77ff63"/>
+      <stop offset="100%" stop-color="#27f0ff"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1080" height="1080" fill="url(#bg)"/>
+  <rect x="52" y="52" width="976" height="976" rx="34" fill="none" stroke="#6aa8ff" stroke-width="3"/>
+
+  <text x="96" y="160" font-size="40" font-family="Verdana, sans-serif" fill="#a8c5ff">ACHIEVEMENT LEVELS</text>
+  <text x="96" y="255" font-size="68" font-weight="700" font-family="Verdana, sans-serif" fill="#ffffff">Growth you can read</text>
+
+  <rect x="96" y="320" width="888" height="700" rx="24" fill="#10193a" stroke="#3cccff" stroke-width="2"/>
+  <rect x="128" y="374" width="824" height="86" rx="16" fill="#2c1a3f"/>
+  <text x="160" y="430" font-size="40" font-family="Verdana, sans-serif" fill="#ffd3f0">Limited</text>
+
+  <rect x="128" y="482" width="824" height="86" rx="16" fill="#33223a"/>
+  <text x="160" y="538" font-size="40" font-family="Verdana, sans-serif" fill="#ffdcbf">Beginning</text>
+
+  <rect x="128" y="590" width="824" height="86" rx="16" fill="#343228"/>
+  <text x="160" y="646" font-size="40" font-family="Verdana, sans-serif" fill="#fff3bd">Emerging</text>
+
+  <rect x="128" y="698" width="824" height="86" rx="16" fill="#243632"/>
+  <text x="160" y="754" font-size="40" font-family="Verdana, sans-serif" fill="#d3ffd4">Progressing</text>
+
+  <rect x="128" y="806" width="824" height="86" rx="16" fill="#1f3141"/>
+  <text x="160" y="862" font-size="40" font-family="Verdana, sans-serif" fill="#cef7ff">Advancing -> Mastering</text>
+
+  <rect x="128" y="926" width="824" height="18" rx="9" fill="url(#level)"/>
+</svg>

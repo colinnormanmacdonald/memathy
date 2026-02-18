@@ -1,0 +1,32 @@
+{
+  "name": "numera-saas",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Numera K-9 math platform with recurring SaaS billing foundation",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node server/index.js",
+    "build:icons": "node scripts/generate-pwa-icons.cjs",
+    "test:e2e": "playwright test",
+    "qa:gate": "playwright test tests/e2e/gates",
+    "qa:gate:curriculum": "playwright test tests/e2e/gates/curriculum-integrity-gate.spec.js",
+    "qa:gate:a11y": "playwright test tests/e2e/gates/accessibility-gate.spec.js",
+    "qa:gate:perf": "playwright test tests/e2e/gates/performance-gate.spec.js",
+    "qa:gate:visual": "playwright test tests/e2e/gates/visual-regression.spec.js",
+    "qa:gate:update-snapshots": "playwright test tests/e2e/gates/visual-regression.spec.js --update-snapshots",
+    "qa:benchmark:score": "node qa/benchmark/score-competitor-csv.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "better-sqlite3": "^11.8.1",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "stripe": "^17.6.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.52.0",
+    "axe-core": "^4.10.3"
+  }
+}

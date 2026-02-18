@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080" role="img" aria-label="Numera parent proof">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#050815"/>
+      <stop offset="100%" stop-color="#131d3f"/>
+    </linearGradient>
+    <linearGradient id="line" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#27f0ff"/>
+      <stop offset="50%" stop-color="#77ff63"/>
+      <stop offset="100%" stop-color="#ff2e93"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1080" height="1080" fill="url(#bg)"/>
+  <rect x="56" y="56" width="968" height="968" rx="36" fill="none" stroke="url(#line)" stroke-width="4"/>
+
+  <text x="94" y="170" font-size="40" font-family="Verdana, sans-serif" fill="#9ec1ff">FAMILY PROGRESS SNAPSHOT</text>
+  <text x="94" y="285" font-size="72" font-weight="700" font-family="Verdana, sans-serif" fill="#ffffff">Parents get clear</text>
+  <text x="94" y="365" font-size="72" font-weight="700" font-family="Verdana, sans-serif" fill="#ffffff">next steps</text>
+
+  <rect x="94" y="430" width="892" height="340" rx="24" fill="#111a39" stroke="#5fd4ff" stroke-width="2"/>
+  <text x="130" y="500" font-size="34" font-family="Verdana, sans-serif" fill="#cfe2ff">Best Outcome: Number Sense</text>
+  <text x="130" y="560" font-size="34" font-family="Verdana, sans-serif" fill="#cfe2ff">Focus Outcome: Fractions</text>
+  <text x="130" y="620" font-size="34" font-family="Verdana, sans-serif" fill="#cfe2ff">Next Action: Retry 2 coached questions</text>
+  <text x="130" y="690" font-size="34" font-family="Verdana, sans-serif" fill="#cfe2ff">Growth Signal: Emerging -> Progressing</text>
+
+  <rect x="94" y="836" width="490" height="116" rx="20" fill="url(#line)"/>
+  <text x="132" y="910" font-size="45" font-weight="700" font-family="Verdana, sans-serif" fill="#08162f">See learner progress</text>
+</svg>

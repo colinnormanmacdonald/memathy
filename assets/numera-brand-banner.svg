@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="Numera brand banner">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#090f31"/>
+      <stop offset="55%" stop-color="#1b1f58"/>
+      <stop offset="100%" stop-color="#2a145e"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="0.2" cy="0.2" r="0.7">
+      <stop offset="0%" stop-color="#2bf2ff" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#2bf2ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="0.8" cy="0.2" r="0.7">
+      <stop offset="0%" stop-color="#ff57bb" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#ff57bb" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="chip" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2bf2ff"/>
+      <stop offset="100%" stop-color="#bbff35"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <rect width="1600" height="900" fill="url(#glowA)"/>
+  <rect width="1600" height="900" fill="url(#glowB)"/>
+
+  <rect x="94" y="86" width="1408" height="728" rx="52" fill="#111a44" stroke="#4663c8" stroke-opacity="0.55"/>
+
+  <g transform="translate(152 146)">
+    <rect x="0" y="0" width="128" height="128" rx="30" fill="url(#chip)"/>
+    <path d="M32 102V24h16l34 44V24h16v78H82L48 53v49H32z" fill="#0e2038"/>
+  </g>
+
+  <text x="322" y="238" font-family="'Plus Jakarta Sans', 'Outfit', sans-serif" font-size="108" font-weight="800" fill="#f5f8ff">Numera</text>
+  <text x="324" y="304" font-family="'Outfit', sans-serif" font-size="34" font-weight="700" fill="#bbccff">Personalized K-9 Math Learning Company</text>
+
+  <g font-family="'Outfit', sans-serif" font-size="28" font-weight="700" fill="#e2ebff">
+    <rect x="328" y="352" width="220" height="58" rx="29" fill="#1b2b67" stroke="#3f5fca"/>
+    <text x="376" y="390">Personalized</text>
+    <rect x="562" y="352" width="220" height="58" rx="29" fill="#2d1e63" stroke="#7d65da"/>
+    <text x="622" y="390">Visual</text>
+    <rect x="796" y="352" width="300" height="58" rx="29" fill="#43235f" stroke="#c56bd2"/>
+    <text x="848" y="390">Step-by-Step</text>
+  </g>
+
+  <g>
+    <rect x="300" y="506" width="300" height="170" rx="18" fill="#17245d" stroke="#3f63c8"/>
+    <text x="336" y="576" font-family="'Plus Jakarta Sans', sans-serif" font-size="50" font-weight="700" fill="#2bf2ff">12 + 8</text>
+
+    <rect x="650" y="506" width="300" height="170" rx="18" fill="#3a1d60" stroke="#9359d5"/>
+    <text x="684" y="576" font-family="'Plus Jakarta Sans', sans-serif" font-size="50" font-weight="700" fill="#ff7ac7">x + 4 = 11</text>
+
+    <rect x="1000" y="506" width="300" height="170" rx="18" fill="#183d4f" stroke="#4ec0bd"/>
+    <text x="1060" y="576" font-family="'Plus Jakarta Sans', sans-serif" font-size="50" font-weight="700" fill="#bbff35">3/4</text>
+  </g>
+
+  <text x="324" y="760" font-family="'Outfit', sans-serif" font-size="30" font-weight="600" fill="#bfd0ff">Company Brand System: Logo Mark, Wordmark, Product Motion, and Classroom-ready Visual Identity</text>
+</svg>

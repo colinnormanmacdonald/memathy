@@ -1,0 +1,4 @@
+cycle_date,role,grade_band,scenario,severity,issue_summary,repro_steps,expected_behavior,observed_behavior,owner,status,target_fix_date
+2026-02-16,learner,K-2,incorrect_recovery,P2,,,,,,,
+2026-02-16,parent,3-4,outcome_tracking,P2,,,,,,,
+2026-02-16,teacher,5-9,assessment_generator,P2,,,,,,,

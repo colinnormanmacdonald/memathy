@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920" role="img" aria-label="Numera K-2 friendly support">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#061024"/>
+      <stop offset="100%" stop-color="#16254f"/>
+    </linearGradient>
+    <linearGradient id="fun" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffcf42"/>
+      <stop offset="50%" stop-color="#ff7a40"/>
+      <stop offset="100%" stop-color="#27f0ff"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1080" height="1920" fill="url(#bg)"/>
+  <circle cx="860" cy="250" r="200" fill="#ff7a40" opacity="0.18"/>
+  <circle cx="200" cy="1720" r="220" fill="#27f0ff" opacity="0.16"/>
+  <rect x="52" y="52" width="976" height="1816" rx="36" fill="none" stroke="url(#fun)" stroke-width="4"/>
+
+  <text x="96" y="190" font-size="46" font-family="Verdana, sans-serif" fill="#b6dbff">K-2 LEARNING FLOW</text>
+  <text x="96" y="330" font-size="86" font-weight="700" font-family="Verdana, sans-serif" fill="#ffffff">Built for early</text>
+  <text x="96" y="426" font-size="86" font-weight="700" font-family="Verdana, sans-serif" fill="#ffffff">math learners</text>
+
+  <rect x="96" y="535" width="888" height="980" rx="30" fill="#132550" stroke="#67d8ff" stroke-width="2"/>
+  <text x="140" y="650" font-size="42" font-family="Verdana, sans-serif" fill="#d8e9ff">Includes:</text>
+  <text x="140" y="760" font-size="48" font-weight="700" font-family="Verdana, sans-serif" fill="#ffffff">Icon answer choices</text>
+  <text x="140" y="855" font-size="48" font-weight="700" font-family="Verdana, sans-serif" fill="#ffffff">Read-aloud prompts</text>
+  <text x="140" y="950" font-size="48" font-weight="700" font-family="Verdana, sans-serif" fill="#ffffff">Touch and stylus input</text>
+  <text x="140" y="1045" font-size="48" font-weight="700" font-family="Verdana, sans-serif" fill="#ffffff">Warm, simple language</text>
+
+  <text x="140" y="1215" font-size="38" font-family="Verdana, sans-serif" fill="#d1e6ff">Made to support confidence, focus, and success.</text>
+
+  <rect x="96" y="1590" width="640" height="136" rx="24" fill="url(#fun)"/>
+  <text x="142" y="1676" font-size="54" font-weight="700" font-family="Verdana, sans-serif" fill="#1a1120">Start free trial</text>
+</svg>

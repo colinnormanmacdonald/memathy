@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#090f31" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Numera" />
+    <title>Numera | Personalized K-9 Mathematics Platform</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon-180.png" />
+    <link rel="apple-touch-icon" sizes="167x167" href="assets/apple-touch-icon-167.png" />
+    <link rel="apple-touch-icon" sizes="152x152" href="assets/apple-touch-icon-152.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand-block">
+          <div class="brand-mark" aria-hidden="true">
+            <img src="assets/numera-logo-mark.svg" alt="" />
+          </div>
+          <div class="brand-copy">
+            <div class="brand-heading-row">
+              <h1 class="brand-title">Numera</h1>
+              <span class="brand-product-pill">Personalized Math Platform</span>
+            </div>
+            <p class="brand-tagline">
+              Personalized K-9 mathematics for schools and families, combining outcomes alignment, clear instruction, and measurable growth.
+            </p>
+          </div>
+        </div>
+
+        <div class="student-controls" aria-label="Student profile">
+          <label>
+            Learner Name
+            <input id="studentName" type="text" placeholder="Type your name" />
+          </label>
+          <label>
+            Grade
+            <select id="gradeSelect"></select>
+          </label>
+          <button id="startBtn" type="button">Launch Numera</button>
+        </div>
+
+        <div class="topbar-utility">
+          <button id="toggleSidebarBtn" class="utility-btn" type="button" aria-expanded="false" aria-controls="sidebarPanel">
+            <span class="utility-btn-icon" aria-hidden="true"></span>
+            <span class="utility-btn-label">Open Dashboard</span>
+          </button>
+          <p id="connectionStatus" class="connection-status">Online</p>
+        </div>
+      </header>
+      <div id="connectionBanner" class="connection-banner hidden" role="status" aria-live="polite"></div>
+
+      <main class="content-grid">
+        <section id="learningPanel" class="learning-panel">
+          <div class="panel-header">
+            <h2 id="questionTitle">Start a Personalized Learning Session</h2>
+            <p id="questionMeta">Set learner details to launch outcomes-aligned practice with targeted feedback.</p>
+            <div class="pill-row">
+              <span id="activeOutcomePill" class="pill">Outcome: -</span>
+              <span id="activeStrandPill" class="pill">Strand: -</span>
+            </div>
+          </div>
+
+          <section id="trialGateBanner" class="trial-gate-banner hidden" aria-live="polite">
+            <h3 id="trialGateHeading">Start Your 7-Day Free Trial</h3>
+            <p id="trialGateText">Start your 7-day free trial to unlock full learning access.</p>
+            <button id="trialGateBtn" type="button">Start Free Trial</button>
+          </section>
+
+          <section id="heroStage" class="hero-stage" aria-label="Numera visual learning stage">
+            <div class="hero-copy">
+              <p class="eyebrow">Numera Learning Suite</p>
+              <h3 id="heroHeading">High-Impact Math Learning for Every Learner</h3>
+              <p id="heroSubline">
+                Numera unites visual reasoning, precise feedback, and personalized scaffolding to strengthen understanding and accelerate growth.
+              </p>
+              <div class="hero-tags">
+                <span>Outcomes-Aligned</span>
+                <span>Data-Informed</span>
+                <span>Instruction-First</span>
+              </div>
+            </div>
+            <div class="hero-art">
+              <div class="token token-a">12 + 8</div>
+              <div class="token token-b">? + 4 = 11</div>
+              <div class="token token-c">3/4</div>
+              <img id="strandMascot" class="mascot-image" alt="Strand mascot" />
+              <p id="mascotLine" class="mascot-line">Each strand delivers focused coaching, worked examples, and immediate next steps.</p>
+            </div>
+          </section>
+
+          <article class="question-card" id="questionCard" aria-live="polite">
+            <div class="example-pane">
+              <h3>Visual Model</h3>
+              <div id="pictorialExample" class="example-box">
+                <img id="pictorialImage" class="pictorial-image hidden" alt="Math visual model" />
+                <p id="pictorialText">-</p>
+              </div>
+            </div>
+
+            <div class="example-pane">
+              <h3>Symbolic Representation</h3>
+              <div id="symbolicExample" class="example-box">-</div>
+            </div>
+          </article>
+
+          <section id="answerArea" class="answer-area">
+            <label id="answerLabel" for="answerInput">Your Best Answer</label>
+            <input
+              id="answerInput"
+              type="text"
+              inputmode="numeric"
+              autocomplete="off"
+              placeholder="Type your answer or tap the keypad"
+            />
+            <p id="answerGuidance" class="answer-guidance">Answer format: read the question for exact precision.</p>
+            <div id="choiceArea" class="choice-area hidden" aria-live="polite">
+              <p id="choicePrompt" class="choice-prompt">Tap one answer box.</p>
+              <div id="choiceGrid" class="choice-grid" role="group" aria-label="Answer choices"></div>
+            </div>
+
+            <div class="action-row">
+              <button id="submitBtn" type="button">Check Answer</button>
+              <button id="hintBtn" type="button">Hint</button>
+              <button id="nextBtn" type="button">New Question</button>
+              <button id="speakFeedbackBtn" type="button">Replay Voice</button>
+            </div>
+
+            <div class="numpad" aria-label="On-screen keypad for Chromebook touch input">
+              <button class="num-key" type="button">7</button>
+              <button class="num-key" type="button">8</button>
+              <button class="num-key" type="button">9</button>
+              <button class="num-key" type="button">4</button>
+              <button class="num-key" type="button">5</button>
+              <button class="num-key" type="button">6</button>
+              <button class="num-key" type="button">1</button>
+              <button class="num-key" type="button">2</button>
+              <button class="num-key" type="button">3</button>
+              <button class="num-key" type="button">0</button>
+              <button class="num-key" type="button">/</button>
+              <button id="clearKey" type="button">Clear</button>
+            </div>
+          </section>
+
+          <div id="feedbackWrap" class="feedback-wrap">
+            <div id="feedbackVisual" class="feedback-visual idle" aria-hidden="true">
+              <span class="pulse-ring"></span>
+              <span class="pulse-core"></span>
+              <img id="voiceAvatarImage" class="voice-avatar-image" alt="Numera teacher avatar" />
+              <span id="feedbackBadgeText" class="feedback-badge-text">Ready</span>
+            </div>
+            <div id="feedbackBox" class="feedback" aria-live="assertive"></div>
+          </div>
+
+          <section id="remediationPanel" class="remediation hidden" aria-live="polite">
+            <div class="remediation-head">
+              <h3>Guided Instruction</h3>
+              <p id="remediationIntro">If a question is tricky, this coach walks you through it one step at a time.</p>
+            </div>
+            <div id="remediationStep" class="remediation-step"></div>
+            <div class="action-row">
+              <button id="prevStepBtn" type="button">Previous Step</button>
+              <button id="nextStepBtn" type="button">Next Step</button>
+              <button id="tryAgainBtn" type="button">Try Again</button>
+            </div>
+          </section>
+
+          <section id="workbenchPanel" class="workbench">
+            <div class="workbench-header">
+              <h3>Student Workboard</h3>
+              <p>Show and annotate your thinking using stylus, touch, mouse, or trackpad.</p>
+            </div>
+
+            <div class="canvas-tools">
+              <button id="penBtn" type="button">Pen</button>
+              <button id="eraserBtn" type="button">Eraser</button>
+              <button id="clearCanvasBtn" type="button">Clear Board</button>
+            </div>
+
+            <canvas id="workCanvas" width="860" height="280" aria-label="Math workspace canvas"></canvas>
+          </section>
+        </section>
+
+        <aside id="sidebarPanel" class="sidebar" aria-label="Progress and settings panel">
+          <section class="sidebar-card brand-card" aria-label="Numera corporate logo">
+            <img class="brand-logo-gif" src="assets/numera-corporate-neon.svg" alt="Animated neon Numera corporate logo" />
+          </section>
+
+          <section id="billingCard" class="sidebar-card billing-card">
+            <h3>Account and Billing</h3>
+            <p id="billingStatusText">Connect your account to enable subscriptions and cross-device access.</p>
+            <p id="billingMessage" class="subtle-text">Create an account or sign in to manage subscriptions.</p>
+
+            <form id="registerForm" class="auth-form" autocomplete="off">
+              <label for="registerEmail">Create Account</label>
+              <input id="registerEmail" type="email" inputmode="email" placeholder="Email address" />
+              <input id="registerPassword" type="password" aria-label="Create password" placeholder="Create password (8+ chars)" />
+              <div class="legal-consent">
+                <label class="consent-check" for="registerTermsConsent">
+                  <input id="registerTermsConsent" type="checkbox" />
+                  <span class="consent-copy">
+                    I agree to the
+                    <a href="legal/terms.html" target="_blank" rel="noopener noreferrer">Terms</a>
+                    and
+                    <a href="legal/privacy.html" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.
+                  </span>
+                </label>
+                <label class="consent-check" for="registerGuardianConsent">
+                  <input id="registerGuardianConsent" type="checkbox" />
+                  <span class="consent-copy">I confirm I am a parent/guardian or authorized adult creating this account.</span>
+                </label>
+              </div>
+              <button id="registerBtn" type="submit">Create Account</button>
+            </form>
+
+            <form id="loginForm" class="auth-form" autocomplete="off">
+              <label for="loginEmail">Sign In</label>
+              <input id="loginEmail" type="email" inputmode="email" placeholder="Email address" />
+              <input id="loginPassword" type="password" aria-label="Password" placeholder="Password" />
+              <div class="action-row">
+                <button id="loginBtn" type="submit">Sign In</button>
+                <button id="logoutBtn" type="button">Sign Out</button>
+              </div>
+            </form>
+
+            <div class="billing-plans">
+              <button id="planStarterBtn" class="plan-btn" type="button" data-plan-id="starter_monthly">
+                Starter Monthly
+              </button>
+              <button id="planFamilyBtn" class="plan-btn" type="button" data-plan-id="family_monthly">
+                Family Monthly
+              </button>
+              <button id="planSchoolBtn" class="plan-btn" type="button" data-plan-id="school_monthly">
+                School Monthly
+              </button>
+            </div>
+
+            <div class="action-row">
+              <button id="manageBillingBtn" type="button">Manage Subscription</button>
+              <button id="refreshBillingBtn" type="button">Refresh Billing</button>
+            </div>
+            <p class="subtle-text billing-legal-links">
+              Policies:
+              <a href="legal/terms.html" target="_blank" rel="noopener noreferrer">Terms</a> |
+              <a href="legal/privacy.html" target="_blank" rel="noopener noreferrer">Privacy</a> |
+              <a href="legal/cookies.html" target="_blank" rel="noopener noreferrer">Cookies</a>
+            </p>
+          </section>
+
+          <section class="sidebar-card">
+            <h3>Learner Profile</h3>
+            <div class="avatar-row">
+              <img id="avatarImage" class="avatar-image" alt="Learner avatar" />
+              <div>
+                <p id="avatarTitle">Explorer</p>
+                <p id="coinBalance" class="coin-balance">Coins: 0</p>
+                <p class="subtle-text">Earn coins for correct answers. Spend them in the avatar shop.</p>
+              </div>
+            </div>
+            <p id="avatarLoadout" class="avatar-loadout">Equipped: Starter set</p>
+            <div class="action-row avatar-shop-launch-row">
+              <button id="openAvatarShopBtn" class="avatar-shop-launch-btn" type="button" aria-haspopup="dialog" aria-controls="avatarShopRunner">
+                Open Avatar Shop
+              </button>
+            </div>
+          </section>
+
+          <section class="sidebar-card">
+            <h3>Outcomes Navigator</h3>
+            <label for="strandFilter">Filter by Strand</label>
+            <select id="strandFilter">
+              <option value="all">All Strands</option>
+            </select>
+
+            <label for="outcomeSelect">Jump to Outcome</label>
+            <select id="outcomeSelect">
+              <option value="all">All Outcomes</option>
+            </select>
+
+            <div id="strandOutcomeList" class="outcome-list"></div>
+          </section>
+
+          <section class="sidebar-card">
+            <h3>Achievement Dashboard</h3>
+            <p id="overallMastery">Overall Achievement: Beginning</p>
+            <div id="outcomesList" class="outcome-list"></div>
+          </section>
+
+          <section class="sidebar-card">
+            <h3>Family Progress Snapshot</h3>
+            <p id="parentSummary">Start a session to view strengths, next steps, and outcome-level progress.</p>
+            <div id="parentRetryBlock" class="family-retry-block hidden">
+              <p class="subtle-text">Retry missed questions with coaching:</p>
+              <ul id="parentRetryList" class="attempt-list family-retry-list"></ul>
+            </div>
+          </section>
+
+          <section class="sidebar-card">
+            <h3>Recent Learning Evidence</h3>
+            <ul id="attemptList" class="attempt-list"></ul>
+          </section>
+
+          <section id="solutionCoachCard" class="sidebar-card">
+            <h3>Instructional Solution Coach</h3>
+            <p id="teacherLine">Worked solutions are displayed here with visual models, symbolic reasoning, and precision checks.</p>
+            <img id="solutionImage" class="pictorial-image hidden" alt="Worked solution visual" />
+            <p id="solutionPictorialText"></p>
+            <ol id="solutionSteps" class="solution-steps"></ol>
+          </section>
+
+          <section class="sidebar-card pat-card">
+            <h3>PAT and Diploma Exam Practice Lab</h3>
+            <p>Generate fresh Alberta PAT and Grade 12 Diploma-style practice sets.</p>
+
+            <label for="patGradeSelect">Exam Level</label>
+            <select id="patGradeSelect">
+              <option value="6">Grade 6 PAT</option>
+              <option value="9">Grade 9 PAT</option>
+              <option value="12">Grade 12 Diploma</option>
+            </select>
+
+            <label id="diplomaCourseLabel" for="diplomaCourseSelect" class="hidden">Diploma Course</label>
+            <select id="diplomaCourseSelect" class="hidden">
+              <option value="30-1">Mathematics 30-1</option>
+              <option value="30-2">Mathematics 30-2</option>
+            </select>
+
+            <div class="action-row">
+              <button id="generatePatBtn" type="button">Generate Practice Set</button>
+              <button id="togglePatAnswersBtn" type="button">Show Answers</button>
+            </div>
+            <div class="action-row generator-tools-row">
+              <button id="takePatTestBtn" type="button">Take Test</button>
+              <button id="exportPatWordBtn" type="button">Download Word</button>
+              <button id="exportPatGoogleBtn" type="button">Google Doc</button>
+            </div>
+
+            <p id="patMeta" class="subtle-text">Generate a practice set to open your PAT and Diploma exam bank.</p>
+            <div id="patPracticeList" class="pat-list" role="region" tabindex="0" aria-label="PAT and Diploma practice set preview"></div>
+
+            <h4>Official Source Links</h4>
+            <ul id="patSourcesList" class="source-list"></ul>
+          </section>
+
+          <section class="sidebar-card pat-card">
+            <h3>Cumulative Final Exam Builder</h3>
+            <p>Select grades and outcomes, then generate a cumulative final exam aligned to your chosen outcomes.</p>
+
+            <label>Include Grades</label>
+            <div id="finalExamGradeToggles" class="final-grade-toggle-grid" role="group" aria-label="Final exam grade filters"></div>
+
+            <div class="action-row">
+              <button id="selectAllFinalOutcomesBtn" type="button">Select All Outcomes</button>
+              <button id="clearFinalOutcomesBtn" type="button">Clear Outcomes</button>
+            </div>
+
+            <label>Include Outcomes</label>
+            <div id="finalExamOutcomeChecklist" class="final-outcome-checklist" role="group" aria-label="Final exam outcome checklist"></div>
+
+            <div class="action-row">
+              <button id="generateFinalExamBtn" type="button">Generate Final Exam</button>
+              <button id="toggleFinalExamAnswersBtn" type="button">Show Answers</button>
+            </div>
+            <div class="action-row generator-tools-row">
+              <button id="takeFinalExamTestBtn" type="button">Take Test</button>
+              <button id="exportFinalExamWordBtn" type="button">Download Word</button>
+              <button id="exportFinalExamGoogleBtn" type="button">Google Doc</button>
+            </div>
+
+            <p id="finalExamMeta" class="subtle-text">Choose grades and outcomes, then generate a cumulative final exam.</p>
+            <div id="finalExamList" class="pat-list" role="region" tabindex="0" aria-label="Final exam preview"></div>
+          </section>
+
+          <section class="sidebar-card pat-card">
+            <h3>Unit Test Generator</h3>
+            <p>Generate an outcomes-aligned unit test by grade, strand, or specific outcome.</p>
+
+            <label for="unitTestGradeSelect">Grade</label>
+            <select id="unitTestGradeSelect"></select>
+
+            <label for="unitTestStrandSelect">Unit (Strand)</label>
+            <select id="unitTestStrandSelect">
+              <option value="all">All Strands</option>
+            </select>
+
+            <label for="unitTestOutcomeSelect">Outcome</label>
+            <select id="unitTestOutcomeSelect">
+              <option value="all">All Outcomes</option>
+            </select>
+
+            <div class="action-row">
+              <button id="generateUnitTestBtn" type="button">Generate Unit Test</button>
+              <button id="toggleUnitTestAnswersBtn" type="button">Show Answers</button>
+            </div>
+            <div class="action-row generator-tools-row">
+              <button id="takeUnitTestBtn" type="button">Take Test</button>
+              <button id="exportUnitTestWordBtn" type="button">Download Word</button>
+              <button id="exportUnitTestGoogleBtn" type="button">Google Doc</button>
+            </div>
+
+            <p id="unitTestMeta" class="subtle-text">Generate a unit test to open your outcome-aligned test bank.</p>
+            <div id="unitTestList" class="pat-list" role="region" tabindex="0" aria-label="Unit test preview"></div>
+          </section>
+
+          <section class="sidebar-card pat-card">
+            <h3>Multiplication Flash Cards</h3>
+            <p>Build rapid-fluency multiplication practice from 0 x 0 through 12 x 12.</p>
+
+            <div class="action-row">
+              <button id="generateMultiplicationFlashcardsBtn" type="button">Refresh Deck</button>
+            </div>
+            <div class="action-row generator-tools-row">
+              <button id="takeMultiplicationFlashcardsBtn" type="button">Take Test</button>
+              <button id="exportMultiplicationWordBtn" type="button">Download Word</button>
+              <button id="exportMultiplicationGoogleBtn" type="button">Google Doc</button>
+            </div>
+
+            <p id="multiplicationMeta" class="subtle-text">Generate a flash-card deck to begin multiplication practice.</p>
+            <div id="multiplicationFlashcardsPreview" class="pat-list" role="region" tabindex="0" aria-label="Multiplication flash cards preview"></div>
+          </section>
+
+          <section class="sidebar-card pat-card">
+            <h3>Division Flash Cards</h3>
+            <p>Build rapid-fluency division practice with fact families through 12.</p>
+
+            <div class="action-row">
+              <button id="generateDivisionFlashcardsBtn" type="button">Refresh Deck</button>
+            </div>
+            <div class="action-row generator-tools-row">
+              <button id="takeDivisionFlashcardsBtn" type="button">Take Test</button>
+              <button id="exportDivisionWordBtn" type="button">Download Word</button>
+              <button id="exportDivisionGoogleBtn" type="button">Google Doc</button>
+            </div>
+
+            <p id="divisionMeta" class="subtle-text">Generate a flash-card deck to begin division practice.</p>
+            <div id="divisionFlashcardsPreview" class="pat-list" role="region" tabindex="0" aria-label="Division flash cards preview"></div>
+          </section>
+
+          <section class="sidebar-card pat-card">
+            <h3>Addition Flash Cards</h3>
+            <p>Build rapid-fluency addition practice from 0 + 0 through 12 + 12.</p>
+
+            <div class="action-row">
+              <button id="generateAdditionFlashcardsBtn" type="button">Refresh Deck</button>
+            </div>
+            <div class="action-row generator-tools-row">
+              <button id="takeAdditionFlashcardsBtn" type="button">Take Test</button>
+              <button id="exportAdditionWordBtn" type="button">Download Word</button>
+              <button id="exportAdditionGoogleBtn" type="button">Google Doc</button>
+            </div>
+
+            <p id="additionMeta" class="subtle-text">Generate a flash-card deck to begin addition practice.</p>
+            <div id="additionFlashcardsPreview" class="pat-list" role="region" tabindex="0" aria-label="Addition flash cards preview"></div>
+          </section>
+
+          <section class="sidebar-card pat-card">
+            <h3>Subtraction Flash Cards</h3>
+            <p>Build rapid-fluency subtraction practice with related fact families through 12.</p>
+
+            <div class="action-row">
+              <button id="generateSubtractionFlashcardsBtn" type="button">Refresh Deck</button>
+            </div>
+            <div class="action-row generator-tools-row">
+              <button id="takeSubtractionFlashcardsBtn" type="button">Take Test</button>
+              <button id="exportSubtractionWordBtn" type="button">Download Word</button>
+              <button id="exportSubtractionGoogleBtn" type="button">Google Doc</button>
+            </div>
+
+            <p id="subtractionMeta" class="subtle-text">Generate a flash-card deck to begin subtraction practice.</p>
+            <div id="subtractionFlashcardsPreview" class="pat-list" role="region" tabindex="0" aria-label="Subtraction flash cards preview"></div>
+          </section>
+
+          <section class="sidebar-card">
+            <h3>Voice and Avatar Studio</h3>
+            <label for="voiceAvatarSelect">Avatar</label>
+            <select id="voiceAvatarSelect">
+              <option value="mentor">Mentor Luna</option>
+              <option value="explorer">Explorer Nia</option>
+              <option value="spark">Spark Nova</option>
+              <option value="guide">Guide Sol</option>
+            </select>
+            <div class="voice-avatar-row">
+              <img id="voiceAvatarPreview" class="voice-avatar-preview" alt="Selected Numera voice avatar" />
+              <p id="voiceAvatarLabel" class="subtle-text">Active avatar: Mentor Luna</p>
+            </div>
+            <label for="voiceModeSelect">Voice Mode</label>
+            <select id="voiceModeSelect">
+              <option value="auto">Auto voice (recommended)</option>
+              <option value="mute">Mute voice</option>
+              <option id="personalVoiceOption" value="personal" disabled>Personal Numera clips</option>
+            </select>
+            <label class="voice-setting-row" for="readQuestionAloudToggle">
+              <input id="readQuestionAloudToggle" type="checkbox" checked />
+              <span>Read K-2 questions aloud automatically</span>
+            </label>
+            <p class="subtle-text voice-setting-note">
+              Helpful for early readers. The avatar reads each Kindergarten to Grade 2 question.
+            </p>
+            <div class="action-row">
+              <button id="testVoiceBtn" type="button">Test Voice</button>
+            </div>
+            <label for="personalVoiceInput">Use Your Personal Numera Voice (clips)</label>
+            <input id="personalVoiceInput" type="file" accept="audio/*" multiple />
+            <p id="personalVoiceStatus" class="subtle-text">
+              Upload clips named with keywords like welcome-male, welcome-female, correct, retry, hint, coach, test.
+            </p>
+          </section>
+
+          <section class="sidebar-card">
+            <h3>Curriculum and Assessment Sources</h3>
+            <ul class="source-list" id="curriculumSourcesList"></ul>
+          </section>
+
+          <section class="sidebar-card">
+            <h3>Personalization Research</h3>
+            <p class="subtle-text">Numera's personalized feedback and scaffolding framework is grounded in this research base.</p>
+            <ul class="source-list" id="learningScienceSourcesList"></ul>
+          </section>
+        </aside>
+      </main>
+    </div>
+    <div id="flowTransition" class="flow-transition hidden mode-neutral" aria-hidden="true">
+      <img id="flowMascotImage" class="flow-mascot-image hidden" alt="" />
+      <p id="flowTransitionText" class="flow-transition-text">Great work</p>
+    </div>
+    <div id="welcomeNameOverlay" class="welcome-name-overlay hidden" aria-hidden="true">
+      <div class="welcome-name-card">
+        <p class="welcome-name-label">Welcome,</p>
+        <p id="welcomeNameText" class="welcome-name-text">Student</p>
+      </div>
+    </div>
+    <div id="assessmentRunner" class="assessment-runner hidden" aria-hidden="true">
+      <div class="assessment-runner-shell">
+        <div class="assessment-runner-head">
+          <button id="assessmentExitBtn" type="button">Exit</button>
+          <div class="assessment-runner-title-wrap">
+            <h2 id="assessmentTitle">Assessment</h2>
+            <p id="assessmentProgress">Question 1 of 1</p>
+          </div>
+        </div>
+
+        <article class="assessment-runner-card">
+          <p id="assessmentQuestionMeta" class="subtle-text">Question details</p>
+          <p id="assessmentQuestionStem" class="assessment-stem">Question prompt</p>
+          <p id="assessmentQuestionVisual" class="subtle-text"></p>
+
+          <div id="assessmentChoiceList" class="assessment-choice-list"></div>
+
+          <div id="assessmentResponseWrap" class="assessment-response-wrap">
+            <label for="assessmentResponseInput">Your Answer</label>
+            <input id="assessmentResponseInput" type="text" autocomplete="off" />
+            <p id="assessmentResponseHint" class="subtle-text"></p>
+          </div>
+          <div id="assessmentFeedback" class="feedback"></div>
+        </article>
+
+        <div class="action-row assessment-runner-actions">
+          <button id="assessmentPrevBtn" type="button">Previous</button>
+          <button id="assessmentCheckBtn" type="button">Check</button>
+          <button id="assessmentNextBtn" type="button">Next</button>
+          <button id="assessmentSubmitBtn" type="button">Finish Test</button>
+        </div>
+      </div>
+    </div>
+    <div id="avatarShopRunner" class="assessment-runner avatar-shop-runner hidden" aria-hidden="true">
+      <div class="avatar-shop-shell">
+        <div class="avatar-shop-head">
+          <button id="avatarShopExitBtn" type="button">Exit</button>
+          <div class="avatar-shop-title-wrap">
+            <h2>Avatar Shop</h2>
+            <p>Use your coins to buy looks and customize your avatar.</p>
+          </div>
+          <p id="avatarShopCoinTotal" class="avatar-shop-coin-total">Coins: 0</p>
+        </div>
+        <div id="avatarShopGrid" class="avatar-shop-grid" role="list" aria-label="Avatar shop items"></div>
+        <div id="avatarShopStatus" class="feedback">Choose an item to buy or equip.</div>
+      </div>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
